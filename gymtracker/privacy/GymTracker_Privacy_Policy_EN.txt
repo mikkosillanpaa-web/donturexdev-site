@@ -1,6 +1,6 @@
 # Privacy Policy for GymTracker
 
-**Effective Date: August 10, 2026**
+**Effective Date: November 10, 2026**
 
 ## Introduction
 
@@ -16,13 +16,9 @@ Our contact information:
 
 ## Offline-first design
 
-GymTracker is designed as an offline-first application. Your workout plans, detailed workout history, exercise logs, weights, repetitions, notes, Coach-related workout analysis, heart rate samples, and workout health summaries are primarily stored locally on your device.
+GymTracker's core workout tracking works offline. Your workout database is primarily stored on your device. It includes workout plans, training history, sets, weights, notes, recorded routes, and workout measurements.
 
-We do not operate a server that receives or stores these detailed workout records, and we do not have routine access to your personal workout logs or training history.
-
-Some optional or supporting services may transmit limited information off your device. These include Google Play services, Google Play Billing, Google AdMob, Google User Messaging Platform, Google Analytics for Firebase, Meta App Events, Wear OS platform services, Android Health Services, Health Connect, Android system backup, and any storage provider you choose for an exported backup. Their processing is described below.
-
-Enabling a platform feature does not mean that your complete GymTracker database is sent to us. Detailed workout data is transferred to another service only where the feature requires it and you choose to use that feature, such as exporting a completed workout to Health Connect, saving a backup to cloud storage, or allowing Android system backup.
+Some features use network services. AI Coach reviews send selected training information to our coaching service and its AI provider. Google Play purchase verification, optional usage analytics, ads, and the platform services described below also process limited information. You can export workout data to Health Connect or save a backup to storage you choose. Android system backup may also apply according to your device settings.
 
 ## Information stored locally on your device
 
@@ -35,9 +31,12 @@ This information may include:
 - Workout history, including completed sessions, dates, times, exercises performed, sets, repetitions, weights, completion status, and time-based set durations
 - Workout day name snapshots, so that history can keep the original workout day name even if the program day is later deleted or replaced
 - Coach actions, such as progression suggestions, deloads, exercise variation suggestions, and automatically applied Coach changes
-- App settings, such as language, theme, appearance mode, timers, warm-up settings, Coach settings, equipment preferences, analytics choice, Health Connect export settings, and onboarding or dialog preferences
+- App settings, such as language, theme, appearance mode, timers, warm-up settings, Coach settings, equipment preferences, analytics choice, Health Connect import and export settings, and onboarding or dialog preferences
 - Wear OS workout-control data while an active workout is in progress
 - Workout health data recorded with a compatible Wear OS watch, such as heart rate samples, average heart rate, maximum heart rate, estimated active calories, tracking duration, and workout health summaries
+- Aerobic workout records, including distance, pace, steps, and GPS route points when available
+- Imported workout and sleep information when you enable Health Connect import
+- Optional age group and gender if you choose to provide them. These are stored in your settings and can be included in your GymTracker backup. They are not sent in AI Coach requests or usage analytics events.
 - Backup data created manually or automatically through a backup feature or platform backup service
 
 The App uses this information to show your workout plan, record completed workouts, display history and statistics, provide locally generated Coach-like suggestions, show workout summaries, operate the Wear OS companion, and support optional Health Connect and backup features.
@@ -56,6 +55,7 @@ If you allow usage analytics, GymTracker may send the following App events to Fi
 - A Coach suggestion being shown, including whether it concerns progression, exercise variation, or deloading
 - A Coach suggestion being applied, including whether it was applied manually or automatically
 - A workout being started through the Wear OS companion
+- Interactions with backup prompts, Premium promotions, upgrade screens, trial-expiry screens, and app reminders or suggestions. Reminder events can include the number of days since your last workout, your program frequency, and your Premium status.
 - App lifecycle and engagement events, such as first open, app update, session start, and engagement time
 
 These events do not contain the exercise name, workout-day name, detailed workout plan, sets, repetitions, weights, workout duration, workload, heart rate, calories, Health Connect records, notes, or the local workout-session identifier.
@@ -104,7 +104,6 @@ GymTracker does not provide a user-account system and does not ask you to provid
 - Your phone number
 - Your physical address
 - Your contacts
-- Precise GPS location data
 
 We do not sell or rent your personal workout data. We do not provide your detailed workout plans, workout history, sets, repetitions, weights, notes, Coach analysis, heart rate samples, or workout health summaries to advertising or analytics partners.
 
@@ -157,14 +156,18 @@ The App may offer an optional paid Premium subscription or lifetime Premium acce
 - No ads
 - Wear OS workout companion
 - Heart rate and estimated active-calorie tracking with a compatible Wear OS watch
-- Health Connect export
+- Health Connect import and export
 - Automatic backup
 - Personalized cooldown guidance
 - Advanced program generation, statistics, or other Premium features added over time
 
 Purchases and subscriptions are processed by Google Play Billing. We do not receive or store your full payment-card details.
 
-The App receives information from Google Play about your purchase or subscription status, such as the purchased product, transaction status, and whether you have an active Premium entitlement. This information is used to provide and restore Premium access, control advertising, and manage subscription-related functionality.
+The App receives information from Google Play about your purchase or subscription status. For server-side verification, our Firebase service uses the Google Play purchase token, product identifier, and purchase type to check the purchase with Google Play. It uses the resulting status and, where applicable, the expiry date to provide or restore access, including access to online Coach features. Google Play notifications can also be used to verify subscription or purchase changes and acknowledge eligible purchases.
+
+We use Firebase App Check with Google Play Integrity to verify that protected requests come from a legitimate app installation. Google processes app and device integrity signals, and our server checks the resulting App Check token. This security check is separate from optional Firebase Analytics.
+
+If you qualify to continue an existing local trial after updating the App, the App can send an installation identifier, a trial proof token, and the original trial start time to our server. The server records a hashed installation identifier, a hash of the proof token, the app identifier, and the trial's original start, expiry, and registration times in Google Cloud Firestore. This verifies the existing trial and helps prevent duplicate or extended grants.
 
 When Firebase Analytics is enabled, Google Analytics may also automatically record in-app purchase and subscription events as described in the Firebase Analytics section.
 
@@ -194,27 +197,25 @@ With a compatible Wear OS watch and the required permissions, the Wear OS app ma
 
 This data is used to show live workout information on the watch, save workout health summaries in the phone app, show heart rate graphs, and optionally export compatible data to Health Connect if you enable that feature.
 
-Workout-control messages and health summaries may be transferred directly between your watch and phone through Wear OS and Google Play services. We do not receive this data on a server operated by us.
+Workout-control messages and health summaries may be transferred directly between your watch and phone through Wear OS and Google Play services. Selected workout measurements or summaries from your saved workout may be included in an AI Coach request, as described below.
 
 Heart rate and calorie data may be incomplete or unavailable if the watch is not worn correctly, a sensor cannot read reliably, permissions are missing, or the device does not support the required data. Active-calorie values are estimates, and energy-expenditure estimates for strength training may be inaccurate.
 
-## Health Connect export
+## Workout location and routes
 
-GymTracker may offer optional Health Connect export as part of GymTracker Premium.
+If you turn on route recording for an aerobic workout and grant location permission, GymTracker can record precise GPS points on your phone or a compatible Wear OS watch. GymTracker uses those points to display your route and calculate distance and pace. If you enable phone GPS backup for a watch workout, GymTracker may ask for background location so the phone can start recording when you start the workout from the watch while the phone is locked. GymTracker uses that permission for the active workout.
 
-If you enable Health Connect export and grant the required permissions, GymTracker may write compatible completed workout data to Health Connect. This may include:
+Recorded routes are saved with the workout on your phone. They can be included in a GymTracker backup and written to Health Connect if you enable export and grant the route permission. AI Coach may receive distance or pace, while the route coordinates are kept out of AI Coach requests. We do not use workout location for advertising or usage analytics. You can turn off route recording or phone GPS backup and revoke location permissions in Android settings.
 
-- Completed workout sessions
-- Heart rate samples
-- Estimated active calories
+## Health Connect import and export
 
-GymTracker currently uses Health Connect as an export destination. The current version does not read your Health Connect data back into GymTracker.
+Import and export have separate controls in GymTracker and require Health Connect permissions.
 
-Other apps connected to Health Connect may use or display data exported by GymTracker depending on their own Health Connect support, permissions, privacy policies, and user interfaces. We cannot control how another app displays or interprets Health Connect data.
+- **Import:** GymTracker can read the last four weeks of workouts and sleep sessions recorded by other apps. Depending on the permissions you grant, imported information can include the source app, workout type and time, duration, distance, steps, active calories, average or maximum heart rate, and sleep session times. GymTracker saves imported information on your phone. Import can refresh when you open the App, when you request a refresh, or in the background when supported and permitted. Viewing a route from another app may require separate permission for that route.
+- **Export:** GymTracker can write completed workouts and available measurements, such as heart rate, active calories, distance, steps, and route points, to Health Connect with the corresponding permissions. Other apps can read exported data if you give them access in Health Connect.
+- **Coaching:** Selected summaries of imported sleep and activity may be included in an AI Coach request to assess recovery and training load. The coaching section explains who processes those requests. GymTracker does not use Health Connect data for ads or send it to Firebase Analytics or Meta App Events.
 
-You can manage GymTracker's Health Connect permissions in your device's Health Connect settings. If you revoke permissions or disable Health Connect export in GymTracker, GymTracker will stop exporting new workout data to Health Connect.
-
-Health Connect data is handled under applicable Android and Google platform rules. GymTracker does not use Health Connect data for advertising or send it to Firebase Analytics or Meta App Events.
+You can disable import or export in GymTracker and revoke permissions in Health Connect settings. This stops the corresponding access going forward. Copies already saved in GymTracker and records in Health Connect are managed separately. You can clear the App's data in Android settings to remove its local copies and use Health Connect settings to manage records there.
 
 ## Optional backups, Android system backup, exports, and imports
 
@@ -242,10 +243,12 @@ Information stored locally by the App is used to:
 - Show exercise instructions and details
 - Provide local Coach features, such as progression, deload, and exercise-variation suggestions
 - Support temporary workout adaptations, such as home or outdoor alternatives
-- Manage App settings, language, appearance, timers, warm-ups, reminders, privacy choices, Health Connect export settings, and onboarding preferences
+- Manage App settings, language, appearance, timers, warm-ups, reminders, privacy choices, Health Connect import and export settings, and onboarding preferences
 - Show Wear OS workout information during active workouts
 - Store and display workout health summaries and heart rate graphs when recorded
-- Export compatible completed workout information to Health Connect when you enable that feature
+- Record routes and calculate distance and pace when you enable location tracking
+- Import and export workout and health information according to your Health Connect settings and permissions
+- Prepare training summaries and AI Coach feedback when the applicable Coach features are active
 - Create and restore backups when you use backup features
 
 Firebase Analytics information is used to understand feature usage, App navigation, workout-flow completion, Coach-feature usage, and overall engagement, and to guide App improvements.
@@ -260,27 +263,26 @@ Purchase and subscription information is used to process, verify, provide, and r
 
 Where the General Data Protection Regulation (GDPR), the UK GDPR, or similar law applies, the legal basis depends on the feature and information involved:
 
-- **Consent:** We rely on your consent for optional Firebase Analytics and, where required, personalized advertising or other advertising-related storage and processing. You can withdraw consent for Firebase Analytics in the App's privacy settings and manage available advertising choices through the App or your device settings.
-- **Performance of a contract or steps requested by you:** We process information needed to provide the App features you choose to use, including Premium entitlement, backups, Wear OS functionality, and Health Connect export.
+- **Consent:** We rely on your consent for optional Firebase Analytics and, where required, for advertising-related processing. Where the GDPR treats information used by an optional feature as health data, processing also requires an applicable condition under Article 9. Where explicit consent is the applicable condition, you can withdraw it at any time. You can change analytics, advertising, Coach, location, and Health Connect settings through the relevant App or device controls.
+- **Performance of a contract or steps requested by you:** We process information needed to provide the App features you choose to use, including purchase and trial verification, backups, wearable functionality, and the fitness and Coach services you choose to use, where the processing is necessary to provide those services.
 - **Legitimate interests:** We may use limited technical diagnostics, aggregated reporting, security, fraud-prevention, and service-maintenance information where necessary to operate, secure, troubleshoot, and improve the App, provided those interests are not overridden by your rights.
 - **Legal obligations:** We or the relevant platform provider may process or retain certain purchase, transaction, security, or compliance information where required by law.
 
-Much of the detailed workout data is processed only on your device and is not available to us. Your choice to grant a device permission or start an export controls processing performed for optional Wear OS and Health Connect features.
+Device permissions control access to location, sensors, and Health Connect. The settings for those permissions are separate from the settings for online Coach features.
 
 ## Coach and training suggestions
 
-GymTracker may include Coach-like features that use your local workout history and exercise data to provide suggestions. These may include:
+GymTracker uses data on your device for local features such as load progression, deloads, and exercise variation. Some Coach features use an online AI service. Depending on your settings and access, online reviews can be requested by you or generated automatically, for example for weekly feedback or in response to a training event.
 
-- Weight, set, repetition, or load-progression suggestions
-- Deload suggestions
-- Exercise-variation suggestions
-- Workout-level adjustments
-- Information about automatically applied Coach changes
-- Personalized cooldown guidance
+For an online review, GymTracker sends the relevant information over HTTPS to our coaching service on Google Cloud (Firebase Cloud Functions, US Central). The service sends the relevant review input to OpenAI's API to generate feedback. Depending on the review, the input can include:
 
-Coach analysis is performed using data stored locally on your device. We do not upload your detailed workout data to our servers for Coach analysis.
+- Training goals, program structure, exercise names, sets, repetitions, weights, and recent performance or training trends
+- Workout dates, duration, and aerobic measurements such as distance, pace, heart rate summaries, or active calories
+- Feedback you provide about training or recovery, previous Coach feedback, and summaries of other activity and sleep where available, including from Health Connect
 
-Coach suggestions are general training-support features. They are not medical advice, diagnosis, treatment, or a substitute for assessment by a qualified professional.
+The App can save the resulting review on your phone. You can turn Coach off in GymTracker settings to stop automatic Coach reviews, and you can manage Health Connect import separately. Clearing local data and disabling a feature affect your device and future requests. For information about existing service records, see Data retention and Your choices, rights, and data control.
+
+Coach provides general training guidance and is not a medical service.
 
 ## Safety and exercise disclaimer
 
@@ -294,16 +296,18 @@ Stop exercising if you experience pain, dizziness, chest pain, unusual shortness
 
 ## Data recipients and third-party services
 
-We do not sell or rent your personal workout data. We do not operate a cloud server that receives your detailed workout plans, history, exercise logs, weights, repetitions, Coach analysis, heart rate samples, or workout health summaries.
+We do not sell or rent your personal workout data. Selected training and health information is sent to the online coaching service as described in the Coach section.
 
 Depending on the features you use, limited information may be processed by or transferred to the following categories of recipients:
 
 - **Google Play and Google Play services:** App distribution, licensing, reviews, updates, device services, crash and performance reporting, and Wear OS communication
-- **Google Play Billing:** Purchases, subscriptions, transaction status, and Premium entitlement
+- **Google Play Billing and the Google Play Developer API:** Purchases, subscriptions, transaction status, and access verification
+- **Google Cloud and Firebase:** Hosting the coaching and purchase-verification services, verifying app integrity through Firebase App Check with Google Play Integrity, and storing legacy trial proofs in Firestore
+- **OpenAI:** Processing selected training and health information to generate AI Coach feedback
 - **Google AdMob and Google User Messaging Platform:** Advertising, ad measurement, fraud prevention, and advertising consent management
 - **Google Analytics for Firebase:** Optional usage analytics when you allow it
 - **Meta App Events:** Advertising attribution and App-event measurement
-- **Android Health Services and Health Connect:** Wearable health tracking and optional Health Connect export
+- **Android Health Services and Health Connect:** Wearable health tracking and optional Health Connect import and export
 - **Android system backup and device transfer:** Platform backup and transfer controlled by your device and account settings
 - **A storage provider selected by you:** Storage of an exported or automatic backup file when you select that provider through the Android file picker
 - **Authorities or professional advisers:** Only where disclosure is required by applicable law or reasonably necessary to establish, exercise, or defend legal claims
@@ -314,7 +318,7 @@ These providers process information under their own terms, privacy policies, sec
 
 Your detailed workout data is primarily stored locally on your device. We take reasonable measures in the App's implementation to protect the data used by the App, but no storage or transmission method can be guaranteed to be completely secure.
 
-Information sent to Firebase Analytics is encrypted in transit using transport-layer security according to Google's documentation. Other platform providers use their own security measures.
+Network requests to the coaching and purchase-verification services use HTTPS. Firebase Analytics also uses encryption in transit. Other platform providers use their own security measures.
 
 The overall security of your data also depends on your device, account, backup location, and choices. You are responsible for:
 
@@ -334,11 +338,13 @@ If you uninstall the App or clear its data through your device settings, locally
 - **Local App data:** Remains on your device until you delete it, clear the App's data, import a backup that replaces it, or uninstall the App.
 - **Exported backup files:** Remain in the location you selected until you or the relevant storage provider delete them.
 - **Android system backups:** Are retained and deleted according to your Android, Google-account, device-transfer, and platform-backup settings.
-- **Health Connect data:** Remains in Health Connect according to Health Connect behavior and your settings. You can manage or delete it through Health Connect or supported system settings.
+- **Health Connect data:** Records in Health Connect follow its settings and can be managed there. Local copies already imported into GymTracker may remain after you turn off import or revoke access. Clearing the App's data removes its local copies.
+- **AI Coach data:** Reviews saved on your phone follow the local App data rules above. Our service uses the request to generate and return the review and uses operational logs to maintain the service. The service asks OpenAI not to store responses as API application state. OpenAI may retain inputs, outputs, and technical information in abuse-monitoring logs for up to 30 days under its standard API controls, with exceptions described in its [API data controls](https://developers.openai.com/api/docs/guides/your-data).
 - **Firebase Analytics data:** User-level event data is retained according to the configured Google Analytics retention settings and applicable Google retention rules. Turning off analytics stops future collection but does not automatically remove previously collected events. Aggregated reporting may be retained for longer periods.
 - **Diagnostics:** Crash, performance, and technical information is retained by platform providers according to their settings and retention policies.
 - **Advertising and attribution data:** Is retained by Google, Meta, or another applicable provider according to its privacy policy, settings, and legal obligations.
-- **Billing and purchase information:** Is retained by Google and, where applicable, by us to the extent necessary to provide entitlement, comply with legal obligations, resolve disputes, or prevent fraud.
+- **Billing and purchase information:** Google retains purchase records under its own policies. Our service processes purchase tokens to verify access. We retain any records we need to administer access, prevent abuse, resolve disputes, or meet legal obligations.
+- **Legacy trial proofs:** The expiry date determines when trial access ends. The verification record in Firestore is separate from the local installation and may remain after trial expiry or app removal. We retain it as needed to verify legacy access, prevent duplicate or abusive grants, and meet applicable legal obligations. You can contact us about access to or deletion of a record linked to your installation.
 
 ## Your choices, rights, and data control
 
@@ -351,7 +357,9 @@ Because detailed workout data is primarily stored locally on your device, you ha
 - Import a previously created backup file
 - Allow or decline Firebase Analytics and change that choice later in the App's privacy settings
 - Review available advertising privacy options in the App and your device settings
-- Enable or disable Health Connect export
+- Enable or disable Health Connect import and export separately
+- Turn off Coach and manage GPS recording or phone GPS backup in the App
+- Manage location permissions in Android settings
 - Manage or revoke Health Connect permissions in your device settings
 - Delete Health Connect data through Health Connect or supported system settings
 - Manage Android system-backup settings through your device or Google-account settings
@@ -359,7 +367,7 @@ Because detailed workout data is primarily stored locally on your device, you ha
 
 Where applicable law gives you additional rights, you may have the right to request access to, correction of, deletion of, restriction of, or objection to our processing of your personal data, and the right to data portability. You may also withdraw consent at any time without affecting the lawfulness of processing carried out before withdrawal.
 
-Because GymTracker does not have user accounts and we do not receive your detailed local workout database, we may not possess or be able to identify the local data you are asking about. Pseudonymous analytics records are linked to an App installation identifier rather than your name or email address, which may limit our ability to locate a particular record without additional technical information.
+GymTracker does not have user accounts. We cannot access the complete workout database on your phone. Analytics and legacy trial records use installation-related identifiers. If you contact us about a service record, we may need additional information to locate it.
 
 You may contact us at gymtracker@donturexdev.fi to make a privacy request or ask a question. We may need enough information to understand and verify the request, but we will not ask you to provide more personal data than reasonably necessary.
 
@@ -375,11 +383,11 @@ If the App is made available to children in a country or distribution channel su
 
 ## International data processing
 
-Your detailed workout data remains primarily on your device unless you use a feature or platform service that transfers or backs it up.
+Your detailed workout data is primarily stored on your device. AI Coach requests and purchase or trial verification requests use Google Cloud services in the United States. OpenAI may process the AI review input outside the European Economic Area.
 
 Google, Meta, cloud-storage providers, and other platform services may process information in countries outside your country of residence, including outside the European Economic Area. Such providers are responsible for using applicable legal transfer mechanisms and safeguards as described in their terms and privacy policies.
 
-Firebase services may process and store data in locations where Google or its agents maintain facilities. For more information, review [Privacy and Security in Firebase](https://firebase.google.com/support/privacy), the [Google Privacy Policy](https://policies.google.com/privacy), and the [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
+For details about provider locations and safeguards, see [Privacy and Security in Firebase](https://firebase.google.com/support/privacy), [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data), the [Google Privacy Policy](https://policies.google.com/privacy), and the [Meta Privacy Policy](https://www.facebook.com/privacy/policy/). You can contact us to ask about the safeguards applicable to your data.
 
 ## Changes to this Privacy Policy
 

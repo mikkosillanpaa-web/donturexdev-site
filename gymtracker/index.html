@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="GymTracker helps you create gym programs, log workouts, follow progress, use Wear OS workout support, track heart rate, export to Health Connect, use Coach support and keep your workout data under your control."
+      content="Build gym programs, log strength and aerobic workouts, and review your progress with GymTracker for Android. Use AI Coach feedback, Wear OS and optional Health Connect sync."
     />
     <style>
       :root {
@@ -606,6 +606,12 @@
         color: var(--text-soft);
       }
 
+      .privacy-note a,
+      .faq-item p a {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
       footer {
         border-top: 1px solid rgba(148, 163, 184, 0.25);
         margin-top: 1.8rem;
@@ -742,17 +748,16 @@
               GymTracker – train smarter, track every set and see your progress
             </h1>
             <p class="hero-description">
-              GymTracker is a focused gym training app for Android and Wear OS.
-              Create workout programs, log every set, follow your progress, use
-              Coach support, control workouts from your watch, track heart rate
-              during training and export compatible workout data to Health
-              Connect when enabled.
+              Create your training program, log strength and aerobic workouts,
+              and follow your progress on Android. Get Coach feedback, use a
+              compatible Wear OS watch during training, and connect your
+              workouts and sleep data through optional Health Connect features.
             </p>
 
             <div class="hero-badges">
               <div class="badge"><strong>Status:</strong> Available on Google Play</div>
-              <div class="badge"><strong>Trial:</strong> 30 days Premium</div>
-              <div class="badge"><strong>Premium:</strong> Wear OS, Health Connect & backup</div>
+              <div class="badge"><strong>Trial:</strong> 30 days for eligible users</div>
+              <div class="badge"><strong>Watch support:</strong> Wear OS</div>
               <div class="badge"><strong>Requires Android:</strong> 8.0 and up</div>
               <div class="badge"><strong>Content rating:</strong> PEGI 3</div>
             </div>
@@ -767,6 +772,7 @@
                 Get it on Google Play
               </a>
               <a class="btn-ghost" href="#about">Learn more</a>
+              <a class="btn-ghost" href="changes/">What’s new</a>
             </div>
           </div>
 
@@ -802,12 +808,10 @@
         <section id="about" class="section">
           <h2>About GymTracker</h2>
           <p class="section-intro">
-            GymTracker helps you build a gym program, track workouts, follow
-            progress and stay consistent. The app combines workout logging,
-            equipment-aware program creation, exercise instructions, rest timers,
-            timed sets, workout summaries, visual history, Wear OS workout
-            control, optional heart rate tracking and local Coach logic for
-            progression, deloads and exercise variation.
+            GymTracker brings your training program, workout log and progress
+            together. Build a plan around your goals and equipment, follow
+            exercises and rest timers during a session, and review your strength,
+            aerobic and Body Care workouts in one history.
           </p>
 
           <div class="feature-grid">
@@ -872,9 +876,35 @@
                   compatible Wear OS watch.
                 </li>
                 <li>
-                  The phone remains the source of truth while the watch works as
-                  a convenient workout companion.
+                  During supported aerobic workouts, see distance and pace or
+                  record an outdoor route with location permission.
                 </li>
+              </ul>
+            </article>
+
+            <article id="garmin" class="feature-card">
+              <div class="feature-tag">Garmin beta development</div>
+              <h3>Garmin support in development</h3>
+              <ul>
+                <li>
+                  The Connect IQ companion is being developed to log sets,
+                  run rest timers and show workout metrics on your watch.
+                </li>
+                <li>
+                  Beta development targets the Venu 4 (41 and 45 mm) and
+                  vívoactive 6, with GymTracker for Android and Garmin Connect.
+                </li>
+                <li>Garmin support is currently limited to development builds.</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-tag">Aerobic training &amp; recovery</div>
+              <h3>Track activities beyond the gym</h3>
+              <ul>
+                <li>Log aerobic workouts and review distance, pace and available measurements.</li>
+                <li>Record outdoor routes on your phone or a compatible Wear OS watch.</li>
+                <li>Use guided Body Care sessions and cooldowns for mobility and stretching.</li>
               </ul>
             </article>
 
@@ -891,27 +921,27 @@
                   recorded.
                 </li>
                 <li>
-                  Export compatible completed workouts, heart rate samples and
-                  active calories to Health Connect when enabled.
+                  With your permission, export completed workouts and available
+                  heart rate, calories, distance, steps or routes.
                 </li>
                 <li>
-                  Other apps may show Health Connect data depending on their own
-                  support.
+                  Enable import separately to bring in workouts and sleep from
+                  other apps through Health Connect.
                 </li>
               </ul>
             </article>
 
             <article class="feature-card">
               <div class="feature-tag">Coach</div>
-              <h3>Progression, deloads and exercise guidance</h3>
+              <h3>Training guidance and AI Coach feedback</h3>
               <ul>
                 <li>
                   Coach logic suggests progression, load changes, deloads and
                   exercise variations.
                 </li>
                 <li>
-                  History-based suggestions use the exercises you actually
-                  performed.
+                  Online AI reviews can use your recent workouts, longer-term
+                  progress and available recovery information to give feedback.
                 </li>
                 <li>
                   Return-to-training support can lighten one workout after a
@@ -962,8 +992,8 @@
                 <div>
                   <dt>Monetization</dt>
                   <dd>
-                    Free with ads after a 30-day Premium trial. Optional
-                    GymTracker Premium subscription available.
+                    Full Access is available as a monthly or yearly subscription.
+                    Eligible users can start a 30-day free trial through Google Play.
                   </dd>
                 </div>
                 <div>
@@ -977,32 +1007,23 @@
                 <span class="meta-pill ok">Local workout storage</span>
                 <span class="meta-pill ok">Backup & restore support</span>
                 <span class="meta-pill ok">Wear OS support</span>
-                <span class="meta-pill ok">Health Connect export</span>
-                <span class="meta-pill ok">Premium option</span>
+                <span class="meta-pill ok">Health Connect import &amp; export</span>
+                <span class="meta-pill ok">Full Access</span>
               </div>
             </article>
 
-            <article class="details-card">
-              <h3>GymTracker Premium</h3>
+            <article id="full-access" class="details-card">
+              <h3>GymTracker Full Access</h3>
               <p>
-                Premium includes no ads, advanced workout program creation
-                for gym, home and outdoor training, flexible training 
-                environments, Wear OS workout support, heart rate and 
-                estimated active calorie tracking with a compatible watch, 
-                Health Connect export, automatic backup, and personalized 
-                post-workout cooldown guidance.
+                Full Access includes ad-free training, automatic program creation,
+                Coach and AI reviews, the Wear OS companion, Health Connect
+                import and export, and automatic backups.
               </p>
-
-              <div class="meta-pill-row" style="margin-top: 0.6rem">
-                <span class="meta-pill">No ads</span>
-                <span class="meta-pill">Advanced workout programs</span>
-                <span class="meta-pill">Gym, home & outdoor training</span>
-                <span class="meta-pill">Wear OS companion</span>
-                <span class="meta-pill">Health tracking</span>
-                <span class="meta-pill">Health Connect</span>
-                <span class="meta-pill">Automatic backup</span>
-                <span class="meta-pill">Personalized cooldown</span>
-             </div>
+              <p>
+                Eligible users can try Full Access for 30 days. If you start a
+                Google Play trial, cancel in Google Play before it ends to avoid
+                the first payment.
+              </p>
             </article>
           </div>
         </section>
@@ -1086,8 +1107,8 @@
                     heart rate graph when available.
                   </li>
                   <li>
-                    Coach logic uses recent performance to suggest progression,
-                    deloads or exercise variations.
+                    Review Coach suggestions and, with Full Access and an
+                    internet connection, get AI feedback on your training.
                   </li>
                 </ul>
               </article>
@@ -1124,7 +1145,7 @@
               <span class="meta-pill ok">No account required</span>
               <span class="meta-pill ok">Workout data stored locally</span>
               <span class="meta-pill ok">File-based backup</span>
-              <span class="meta-pill ok">Optional Health Connect export</span>
+              <span class="meta-pill ok">Optional Health Connect import &amp; export</span>
             </div>
 
             <table class="privacy-table" aria-label="Data usage">
@@ -1152,22 +1173,32 @@
                 <tr>
                   <td>Health-related workout data</td>
                   <td>
-                    Heart rate samples, average heart rate, max heart rate,
-                    estimated active calories and workout health summaries.
+                    Heart rate, estimated active calories, distance, steps,
+                    GPS routes and imported sleep or activity information.
                   </td>
                   <td>
-                    Stored locally when recorded with a compatible Wear OS watch
-                    and used for summaries, graphs and optional Health Connect
-                    export.
+                    Used for workout summaries and history, optional Health
+                    Connect sync and, where applicable, coaching summaries.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Online AI Coach</td>
+                  <td>
+                    Selected program and workout details, training feedback,
+                    and available sleep or activity summaries.
+                  </td>
+                  <td>
+                    Sent through our Firebase service to OpenAI when an online
+                    Coach review runs.
                   </td>
                 </tr>
 
                 <tr>
                   <td>App settings</td>
                   <td>
-                    Theme, language, rest timer, warm-up settings, training
-                    profile, reminder settings, Health Connect export settings
-                    and Coach modes.
+                    Theme, language, rest timers, optional profile details,
+                    reminder settings, Health Connect controls and Coach modes.
                   </td>
                   <td>Stored locally so the app remembers your preferences.</td>
                 </tr>
@@ -1193,8 +1224,8 @@
                     consent-related data.
                   </td>
                   <td>
-                    Used for ads in the free version, Premium subscriptions,
-                    promo entitlements and consent management.
+                    Used for ads where applicable, purchase and trial access
+                    verification, and consent management.
                   </td>
                 </tr>
 
@@ -1210,22 +1241,16 @@
             </table>
 
             <p class="privacy-note">
-              GymTracker does not require an account to log workouts. Workout
-              data is stored locally on your device. GymTracker does not upload
-              your personal workout logs to its own servers.
+              Your workout database is stored primarily on your device.
+              Precise GPS is used for route recording when you grant location
+              permission. Phone GPS backup may also use background location
+              during a watch-started workout.
             </p>
 
             <p class="privacy-note">
-              Health Connect export is optional. If enabled, GymTracker can
-              write compatible completed workout sessions, heart rate samples and
-              estimated active calories to Health Connect. Other apps may use or
-              display that data depending on their own Health Connect support.
-            </p>
-
-            <p class="privacy-note">
-              Ads and purchases are handled through Google services. GymTracker
-              does not share your personal workout logs with advertising
-              partners.
+              The <a href="privacy/GymTracker_Privacy_Policy_EN.txt"><strong>GymTracker Privacy Policy</strong></a>
+              explains what is sent to online services, how data is retained
+              and how you can manage it.
             </p>
           </article>
         </section>
@@ -1240,45 +1265,40 @@
           <div class="faq-grid">
             <div>
               <article class="faq-item">
-                <h3>Is GymTracker free?</h3>
+                <h3>What happens when my trial or subscription ends?</h3>
                 <p>
-                  GymTracker can be downloaded for free. The app includes a
-                  30-day Premium trial. After the trial, you can continue using
-                  the free ad-supported version or choose optional GymTracker
-                  Premium. Core workout tracking remains available in the free
-                  version.
+                  You can still view your workout history and manually export
+                  or restore backups. Starting new workouts requires active
+                  access. Existing Lifetime purchases remain valid, and eligible
+                  legacy free installations keep basic gym workout logging with ads.
                 </p>
               </article>
 
               <article class="faq-item">
-                <h3>What does Premium include?</h3>
+                <h3>What does Full Access include?</h3>
                 <p>
-                  Premium includes no ads, advanced workout program creation 
-                  for gym, home and outdoor training, flexible training 
-                  environments, Wear OS workout support, heart rate and 
-                  estimated active calorie tracking with a compatible watch, 
-                  Health Connect export, automatic backup, and personalized 
-                  post-workout cooldown guidance.
+                  See <a href="#full-access"><strong>GymTracker Full Access</strong></a>
+                  for the features and trial terms. Manage or cancel your
+                  subscription through Google Play.
                 </p>
               </article>
 
               <article class="faq-item">
                 <h3>Do I need an account or internet connection?</h3>
                 <p>
-                  No account is required to use GymTracker. Workout logs and
-                  settings are stored locally on your device. Internet is mainly
-                  needed for updates, ads, Google Play Billing, Health Connect
-                  setup, backup locations such as cloud storage and related
-                  Google Play services.
+                  No GymTracker account is needed. Workout logging and history
+                  are designed to work offline. An internet connection is
+                  needed for online AI reviews, Google Play purchase verification
+                  and backups to cloud storage.
                 </p>
               </article>
 
               <article class="faq-item">
                 <h3>Which devices are supported?</h3>
                 <p>
-                  GymTracker is designed for Android phones running Android 8.0
-                  or newer. The Wear OS companion is available for compatible
-                  Wear OS watches.
+                  GymTracker runs on Android phones with Android 8.0 or newer
+                  and offers a companion app for compatible Wear OS watches.
+                  See <a href="#garmin"><strong>Garmin development</strong></a> for beta details.
                 </p>
               </article>
             </div>
